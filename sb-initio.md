@@ -336,9 +336,9 @@ function initio.widgetDayInfo()
     dura = sum(p.term),
   }]] do
     tota = tota + k.dura
-    stat = stat .. string.format("\n[%8s](https://git.esterdev.com/jira/browse/%s) %s ",k.jira,k.jira, string.format("%02dh %02dm", math.floor(k.dura/60), k.dura % 60))
+    stat = stat .. string.format("\n[%10s](https://git.esterdev.com/jira/browse/%s) %s ",k.jira,k.jira, string.format("%dh%02dm", math.floor(k.dura/60), k.dura % 60))
   end
-  stat = stat .. string.format("\n   total %02dh %02dm", math.floor(tota/60), tota % 60)
+  stat = stat .. string.format("\n    total %02dh%02dm", math.floor(tota/60), tota % 60)
   table.insert(statList, ""..stat)
   -- prepare task list
   -- * all tasks to complete this day
