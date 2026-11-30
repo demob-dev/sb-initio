@@ -9,8 +9,8 @@ frontmatter: |
   tags: work
   date: ${os.date('%Y-%m-%d')}
   time: "${os.date('%H:%M')}"
-  term: 15
+  term: 0
   case: "${initio.getCurrentPageLink("case")}"
-  jira: ""
+  jira: 
 ---
 |^|

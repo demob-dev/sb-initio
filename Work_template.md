@@ -2,8 +2,8 @@
 tags: work
 date: ${DATE}
 time: "${HOUR}:${MNTS}"
-term: 15
+term: 0
 case: ""
-jira: ""
+jira: 
 ---
 |^|

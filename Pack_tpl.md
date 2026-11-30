@@ -14,4 +14,4 @@ ${[=[${initio.widgetPackInfo()}]=]}
 |^|
 
 ### pack deeds
-- [ ]
+- [ ] =>

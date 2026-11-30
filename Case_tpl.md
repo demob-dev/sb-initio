@@ -15,4 +15,4 @@ ${[=[${initio.widgetCaseInfo()}]=]}
 |^|
 
 ### case deeds
-- [ ]
+- [ ] =>

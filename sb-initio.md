@@ -94,6 +94,59 @@ event.listen {
   end
 }
 
+event.listen {
+  name = "editor:complete",
+  run = function(e)
+    local line = e.data.linePrefix or ""
+    
+    -- 1. Проверяем, что курсор находится в поле `jira: ` (одиночное значение) 
+    -- или в элементе списка `- ` под атрибутом `jira`
+    local match = string.match(line, "^jira:%s*([^%s]*)$")
+    if not match then
+      -- Если jira — это массив, раскомментируйте строку ниже:
+      -- match = string.match(line, "^%s*%-%s*([^%s]*)$")
+      return
+    end
+
+    -- 2. Читаем содержимое страницы JiraNearTasks
+    local ok, content = pcall(space.readPage, "JiraNearTasks")
+    if not ok or not content then
+      return
+    end
+
+    local options = {}
+
+    -- 3. Разбираем страницу построчно
+    for rawLine in string.gmatch(content, "[^\r\n]+") do
+      -- Убираем маркеры списков (- , * , [ ] ) и пробелы по краям
+      local cleanLine = rawLine:gsub("^%s*[%-%*]%s*", ""):gsub("^%[[xX%s]%]%s*", ""):gsub("^%s+", "")
+
+      -- Игнорируем пустые строки и заголовки Markdown
+      if cleanLine ~= "" and not cleanLine:match("^#") then
+        -- Извлекаем первые символы до пробела, двоеточия или тире (например, PROJ-123)
+        local key = cleanLine:match("^([%w_%-]+)")
+        
+        if key then
+          table.insert(options, {
+            label = cleanLine, -- В списке подсказок показывается вся строка
+            apply = key,       -- При выборе вставляется только ключ (PROJ-123)
+            detail = "Jira"
+          })
+        end
+      end
+    end
+
+    if #options == 0 then
+      return
+    end
+
+    return {
+      from = e.data.pos - #match,
+      options = options
+    }
+  end
+}
+
 ```
 
 ## Tags
