@@ -358,9 +358,19 @@ end
 function initio.widgetDayInfo()
   local pageDay = ((editor.getCurrentPageMeta() or {}).date or "")
   local pageName = editor.getCurrentPage() or ""
-  local workList= {}
+  local packList = {}
+  local workList = {}
   local statList = {}
   local taskList = {}
+  -- prepare pack list
+  for w in query[[
+    from w = index.pages("pack")
+    where w.pack == ""
+    order by w.name
+    select w
+  ]] do
+    table.insert(packList, string.format("[[%s]]", w.name))
+  end
   -- prepare direct access to works
   table.insert(workList, initio.generateWorkSlotLine(pageDay,  8, 11))
   table.insert(workList, initio.generateWorkSlotLine(pageDay, 12, 15))
@@ -417,6 +427,9 @@ function initio.widgetDayInfo()
   end
   -- return
   return widget.htmlBlock(dom.div {
+    dom.div { -- info line with Highes
+      "Highes: "..table.concat(packList,", ")
+    },
     dom.div { -- work list with daytime report
       style = "display: grid; grid-template-columns: 1fr 10rem; gap: 1rem;",
       dom.div {
@@ -425,7 +438,7 @@ function initio.widgetDayInfo()
       },
       dom.div {
         --style = "border:1px solid #333;",
-        ".\n."..table.concat(statList, "\n")
+        "."..table.concat(statList, "\n")
       },
     },
     dom.div { -- task list
